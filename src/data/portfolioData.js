@@ -1,34 +1,35 @@
 export const DEVELOPER_INFO = {
-    name: "Mo Imran",
-    role: "Full Stack Web Developer",
-    location: "Prayagraj, Uttar Pradesh",
-    phone: "+91 8808517832",
-    whatsapp: "918808517832",
-    email: "moimran1703@gmail.com",
-    github: "https://github.com/moimran1703-eng",
-    linkedin: "https://www.linkedin.com/in/moimran18/",
-    resumeUrl: "/Mo Imran.pdf",
+    name: "Arvind Kumar",
+    role: "Web Developer | PHP | Laravel Developer",
+    location: "Lakhimpur Kheri, Uttar Pradesh",
+    currentLocation: "Lucknow, UP",
+    phone: "+91 7570966417",
+    whatsapp: "917570966417",
+    email: "arvinddiwakar155@gmail.com",
+    resumeUrl: "/Arvind kumar.pdf",
     rolesTyping: [
+        "Web Developer",
         "PHP & Laravel Developer",
-        "Full Stack Web Developer",
-        "MySQL & REST API Builder",
-        "CRM & E-Commerce Architect"
+        "MySQL & CRUD Builder",
+        "Responsive Front-End Developer"
     ],
-    bio: "Detail-oriented Full Stack Web Developer holding a Diploma in Information Technology and 6 months of hands-on industry apprenticeship experience. Skilled in building responsive front-end interfaces and database-driven back-end web applications using HTML5, CSS3, JavaScript, Bootstrap, PHP, Laravel, and MySQL."
+    bio: "Motivated and enthusiastic Web Developer seeking an opportunity to start my career in a reputed organization where I can apply my skills in HTML, CSS, JavaScript, PHP, and MySQL. Eager to learn new technologies, strengthen my development skills, and contribute to the organization."
 };
 
 export const EXPERIENCE_DATA = [
     {
-        id: "digicoders",
-        role: "Full Stack Web Development Apprentice",
-        company: "DigiCoders Technologies Pvt. Ltd.",
+        id: "digicoder",
+        role: "Web Development Trainee / PHP Developer Apprentice",
+        company: "Digicoder Pvt. Ltd.",
         location: "Lucknow, Uttar Pradesh",
-        duration: "June 2026 – December 2026 (6-Month Apprenticeship)",
-        type: "Industry Apprenticeship",
+        duration: "6 Months (2026–2026)",
+        type: "Apprenticeship Experience",
         responsibilities: [
-            "Developed dynamic, responsive web modules using HTML5, CSS3, JavaScript, Bootstrap, PHP, and Laravel.",
-            "Designed and managed relational MySQL databases, implementing authentication, form validation, and CRUD workflows.",
-            "Collaborated on version control via Git/GitHub and tested local server builds using XAMPP prior to deployment."
+            "Developed web pages using HTML, CSS, and JavaScript.",
+            "Created PHP scripts to process forms and handle server-side operations.",
+            "Created and managed MySQL databases and integrated them with PHP applications.",
+            "Practiced CRUD operations (Create, Read, Update, Delete).",
+            "Worked on registration, login, and dashboard functionality; performed basic testing and debugging."
         ]
     }
 ];
@@ -36,40 +37,81 @@ export const EXPERIENCE_DATA = [
 export const EDUCATION_DATA = [
     {
         qualification: "Diploma in Information Technology",
-        institution: "Jawahar Lal Nehru Polytechnic (BTEUP)",
+        institution: "Board of Technical Education, Uttar Pradesh",
         year: "2026",
-        highlight: "Core Software Engineering, Web Development & Database Systems"
+        highlight: "Web Development, PHP, Laravel & MySQL Database Systems"
     },
     {
-        qualification: "Advance Diploma in Computer Application (ADCA)",
-        institution: "Institute of Computer Technology (ICT), Bahariya, Sikandra, Prayagraj",
-        year: "2023",
-        highlight: "MS Office (Word, Excel, PowerPoint), Tally ERP / Tally Prime & Documentation"
+        qualification: "12th (Intermediate)",
+        institution: "Dwarika Prasad Gayatri Inter College, Nighasan, Lakhimpur Kheri",
+        year: "2024",
+        highlight: "Senior Secondary Education"
     },
     {
-        qualification: "Intermediate (Class XII)",
-        institution: "KVM Inter College, Kamlanagar, Prayagraj",
-        year: "2023",
-        highlight: "Higher Secondary Education"
-    },
-    {
-        qualification: "High School (Class X)",
-        institution: "KVM Inter College, Kamlanagar, Prayagraj",
-        year: "2021",
+        qualification: "10th (High School)",
+        institution: "Dwarika Prasad Gayatri Inter College, Nighasan, Lakhimpur Kheri",
+        year: "2022",
         highlight: "Secondary School Education"
     }
 ];
 
 export const SKILLS_DATA = [
-    { name: "Laravel (MVC, Blade, Eloquent)", category: "Backend", level: 95, desc: "MVC Architecture, Routing, Blade Templates, Eloquent ORM & Auth" },
-    { name: "PHP 8.x", category: "Backend", level: 94, desc: "Server-Side Logic, Form Validation, Sessions & Security" },
-    { name: "RESTful API Integration", category: "Backend", level: 89, desc: "JSON APIs, Third-Party Webhooks & AJAX Data Handling" },
-    { name: "MySQL & Relational Schema", category: "Database", level: 92, desc: "Relational Schema Design, SQL Queries, CRUD & Normalization" },
-    { name: "HTML5, CSS3 & Bootstrap 5", category: "Frontend", level: 95, desc: "Responsive Web Design, Cross-Browser Compatibility & Modular CSS" },
-    { name: "JavaScript (ES6+)", category: "Frontend", level: 88, desc: "Interactive Storefronts, DOM Manipulation & Dynamic UI" },
-    { name: "Git, GitHub, VS Code & XAMPP", category: "Tools", level: 94, desc: "Version Control, Localhost Server Config, Vercel & Netlify Deployment" },
-    { name: "MS Office & Tally Prime (ADCA)", category: "Tools", level: 90, desc: "Word, Excel, PowerPoint, Tally ERP / Tally Prime & Documentation" }
+    {
+        name: "HTML5 & CSS3",
+        category: "Frontend",
+        level: 95,
+        desc: "Structured web pages, styling, layouts, Flexbox, and responsive design."
+    },
+    {
+        name: "JavaScript",
+        category: "Frontend",
+        level: 88,
+        desc: "Form validation, DOM manipulation, and interactive web pages."
+    },
+    {
+        name: "PHP",
+        category: "Backend",
+        level: 92,
+        desc: "Server-side programming, form handling, sessions, authentication, and CRUD operations."
+    },
+    {
+        name: "Laravel (MVC)",
+        category: "Backend",
+        level: 90,
+        desc: "MVC architecture, routing, controllers, models, migrations, middleware, Blade templates, validation, authentication, and CRUD operations."
+    },
+    {
+        name: "MySQL",
+        category: "Database",
+        level: 91,
+        desc: "Database and table creation, SQL queries, joins, and PHP/Laravel database connectivity."
+    },
+    {
+        name: "VS Code, XAMPP & phpMyAdmin",
+        category: "Tools",
+        level: 93,
+        desc: "Visual Studio Code, XAMPP, and phpMyAdmin for local development and database administration."
+    },
+    {
+        name: "Composer & Git",
+        category: "Tools",
+        level: 87,
+        desc: "Composer dependency management and Git version control workflows."
+    }
 ];
+
+export const ADDITIONAL_INFO = {
+    softSkills: [
+        "Quick Learner",
+        "Problem-Solving",
+        "Teamwork",
+        "Time Management",
+        "Willingness to Learn"
+    ],
+    languages: ["Hindi", "English"],
+    currentLocation: "Lucknow, UP",
+    permanentAddress: "Lakhimpur Kheri, Uttar Pradesh"
+};
 
 export const PROJECTS_DATA = [
     {

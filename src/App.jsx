@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import StatsAndGithub from "./components/StatsAndGithub";
@@ -16,10 +16,28 @@ import RevealOnScroll from "./components/RevealOnScroll";
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("portfolio-theme") || "ocean";
+    }
+    return "ocean";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "ocean" ? "crimson" : "ocean"));
+  };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100">
-      <Navbar />
+    <div
+      className="min-h-screen"
+      style={{ backgroundColor: "var(--bg-body)", color: "var(--text-main)" }}
+    >
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero onPreviewResume={() => setResumePreviewOpen(true)} />
         <RevealOnScroll>

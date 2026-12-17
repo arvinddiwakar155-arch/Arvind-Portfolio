@@ -1,4 +1,3 @@
-import React from "react";
 import { X, CheckCircle2, ExternalLink, Database, Table2 } from "lucide-react";
 
 const GitHubIcon = ({ className = "w-4 h-4" }) => (
@@ -20,31 +19,57 @@ export default function ProjectModal({ project, onClose }) {
             onClick={onClose}
         >
             <div
-                className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0D1320] border border-white/15 shadow-2xl"
+                className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl"
+                style={{
+                    backgroundColor: "var(--c-deep)",
+                    borderColor: "var(--border-strong)"
+                }}
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className={`p-6 bg-linear-to-r ${project.gradient} border-b border-white/10 flex items-start justify-between`}>
+                <div
+                    className="p-6 border-b flex items-start justify-between"
+                    style={{
+                        background:
+                            "linear-gradient(135deg, color-mix(in srgb, var(--c-surface) 75%, transparent), color-mix(in srgb, var(--c-mid) 35%, transparent))",
+                        borderColor: "var(--border-subtle)"
+                    }}
+                >
                     <div>
-                        <span className="text-xs font-mono uppercase tracking-wider text-emerald-300">
+                        <span className="text-xs font-mono uppercase tracking-wider" style={{ color: "var(--c-bright)" }}>
                             {project.category}
                         </span>
-                        <h3 className="text-2xl font-bold text-white mt-1">{project.title}</h3>
+                        <h3 className="text-2xl font-bold mt-1" style={{ color: "var(--c-tint)" }}>
+                            {project.title}
+                        </h3>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl bg-slate-950/70 text-slate-300 hover:text-white cursor-pointer"
+                        className="p-2 rounded-xl cursor-pointer border"
+                        style={{
+                            backgroundColor: "var(--bg-card-deep)",
+                            borderColor: "var(--border-subtle)",
+                            color: "var(--c-tint)"
+                        }}
                     >
                         <X className="w-5 h-5" />
                     </button>
                 </div>
 
                 <div className="p-6 space-y-6">
-                    <p className="text-slate-300 text-sm leading-relaxed">{project.description}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-soft)" }}>
+                        {project.description}
+                    </p>
 
                     {/* MySQL & Backend Architecture Proof Box */}
                     {project.dbArchitecture && (
-                        <div className="rounded-xl bg-slate-950/80 border border-emerald-500/25 p-4 space-y-3">
-                            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400">
+                        <div
+                            className="rounded-xl border p-4 space-y-3"
+                            style={{
+                                backgroundColor: "var(--bg-card)",
+                                borderColor: "var(--border-strong)"
+                            }}
+                        >
+                            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider" style={{ color: "var(--c-primary)" }}>
                                 <Database className="w-4 h-4" />
                                 <span>Laravel &amp; MySQL Database Schema</span>
                             </div>
@@ -52,24 +77,26 @@ export default function ProjectModal({ project, onClose }) {
                                 {project.dbArchitecture.tables.map((tbl) => (
                                     <span
                                         key={tbl}
-                                        className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-200 border border-emerald-500/20"
+                                        className="theme-pill inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md"
                                     >
-                                        <Table2 className="w-3 h-3 text-emerald-400" /> {tbl}
+                                        <Table2 className="w-3 h-3" /> {tbl}
                                     </span>
                                 ))}
                             </div>
-                            <p className="text-xs font-mono text-slate-400">{project.dbArchitecture.features}</p>
+                            <p className="text-xs font-mono" style={{ color: "var(--text-soft)" }}>
+                                {project.dbArchitecture.features}
+                            </p>
                         </div>
                     )}
 
                     <div>
-                        <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                        <h4 className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: "var(--c-bright)" }}>
                             Key Technical Highlights
                         </h4>
                         <ul className="space-y-2.5">
                             {project.highlights.map((item, idx) => (
-                                <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-200">
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                                <li key={idx} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--c-tint)" }}>
+                                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--c-primary)" }} />
                                     <span>{item}</span>
                                 </li>
                             ))}
@@ -77,14 +104,14 @@ export default function ProjectModal({ project, onClose }) {
                     </div>
 
                     <div>
-                        <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">
+                        <h4 className="text-xs font-mono uppercase tracking-wider mb-2.5" style={{ color: "var(--c-bright)" }}>
                             Tech Stack Used
                         </h4>
                         <div className="flex flex-wrap gap-2">
                             {project.tech.map((t) => (
                                 <span
                                     key={t}
-                                    className="text-xs font-mono px-3 py-1 rounded-lg bg-slate-900 text-emerald-300 border border-emerald-500/20"
+                                    className="theme-pill text-xs font-mono px-3 py-1 rounded-lg"
                                 >
                                     {t}
                                 </span>
@@ -97,7 +124,12 @@ export default function ProjectModal({ project, onClose }) {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+                            className="flex-1 py-2.5 px-4 rounded-xl border font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+                            style={{
+                                backgroundColor: "var(--bg-card)",
+                                borderColor: "var(--border-subtle)",
+                                color: "var(--c-tint)"
+                            }}
                         >
                             <GitHubIcon className="w-4 h-4" /> GitHub Profile
                         </a>
@@ -105,7 +137,7 @@ export default function ProjectModal({ project, onClose }) {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                            className="theme-btn-solid flex-1 py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2"
                         >
                             <ExternalLink className="w-4 h-4" /> Open Live Project
                         </a>

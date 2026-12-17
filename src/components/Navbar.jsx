@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X, Terminal, FileDown, Send } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, Terminal, FileDown, Send, Palette } from "lucide-react";
 import { DEVELOPER_INFO } from "../data/portfolioData";
 import { handleResumeDownload } from "../utils/downloadResume";
 
-export default function Navbar() {
+export default function Navbar({ theme, onToggleTheme }) {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState("");
@@ -39,40 +39,66 @@ export default function Navbar() {
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${scrolled
-                    ? "bg-[#07090E]/95 backdrop-blur-xl border-white/10 py-3 shadow-xl shadow-black/40"
-                    : "bg-[#07090E]/85 backdrop-blur-md border-white/8 py-4"
-                }`}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
+                scrolled ? "backdrop-blur-xl py-3 shadow-xl shadow-black/40" : "backdrop-blur-md py-4"
+            }`}
+            style={{
+                backgroundColor: scrolled
+                    ? "color-mix(in srgb, var(--c-deep) 95%, transparent)"
+                    : "color-mix(in srgb, var(--c-deep) 86%, transparent)",
+                borderColor: "var(--border-subtle)"
+            }}
         >
             <div className="max-w-6xl mx-auto px-5 flex items-center justify-between gap-4">
                 {/* Brand Logo */}
                 <a href="#" className="flex items-center gap-2.5 group shrink-0">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center group-hover:bg-emerald-500 transition-colors">
-                        <Terminal className="w-4 h-4 text-emerald-400 group-hover:text-slate-950 transition-colors" />
+                    <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors border"
+                        style={{
+                            backgroundColor: "color-mix(in srgb, var(--c-primary) 16%, transparent)",
+                            borderColor: "color-mix(in srgb, var(--c-primary) 40%, transparent)"
+                        }}
+                    >
+                        <Terminal className="w-4 h-4" style={{ color: "var(--c-bright)" }} />
                     </div>
                     <div className="leading-tight">
-                        <span className="font-bold text-white tracking-tight text-base block">
+                        <span className="font-bold tracking-tight text-base block" style={{ color: "var(--c-tint)" }}>
                             {DEVELOPER_INFO.name}
-                            <span className="text-emerald-400">.dev</span>
+                            <span style={{ color: "var(--c-primary)" }}>.in</span>
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400 hidden sm:block">
-                            PHP • Laravel • MySQL
+                        <span className="text-[10px] font-mono hidden sm:block" style={{ color: "var(--text-muted)" }}>
+                            Web Developer • PHP • Laravel
                         </span>
                     </div>
                 </a>
 
                 {/* Desktop Nav Links */}
-                <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full px-2 py-1">
+                <nav
+                    className="hidden md:flex items-center gap-1 rounded-full px-2 py-1 border"
+                    style={{
+                        backgroundColor: "color-mix(in srgb, var(--c-surface) 38%, transparent)",
+                        borderColor: "var(--border-subtle)"
+                    }}
+                >
                     {navLinks.map((link) => {
                         const isActive = activeSection === link.href;
                         return (
                             <a
                                 key={link.name}
                                 href={link.href}
-                                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${isActive
-                                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                                        : "text-slate-300 hover:text-white hover:bg-white/5"
-                                    }`}
+                                className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border"
+                                style={
+                                    isActive
+                                        ? {
+                                              backgroundColor: "color-mix(in srgb, var(--c-primary) 22%, transparent)",
+                                              color: "var(--c-tint)",
+                                              borderColor: "color-mix(in srgb, var(--c-primary) 45%, transparent)"
+                                          }
+                                        : {
+                                              color: "var(--text-soft)",
+                                              borderColor: "transparent"
+                                          }
+                                }
                             >
                                 {link.name}
                             </a>
@@ -81,18 +107,37 @@ export default function Navbar() {
                 </nav>
 
                 {/* Desktop Action Buttons */}
-                <div className="hidden md:flex items-center gap-2.5 shrink-0">
+                <div className="hidden md:flex items-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        onClick={onToggleTheme}
+                        title={`Switch Theme (Current: ${theme === "ocean" ? "Ocean Cyan" : "Crimson Rose"})`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer"
+                        style={{
+                            backgroundColor: "color-mix(in srgb, var(--c-surface) 50%, transparent)",
+                            borderColor: "var(--border-subtle)",
+                            color: "var(--c-bright)"
+                        }}
+                    >
+                        <Palette className="w-3.5 h-3.5" />
+                        <span>{theme === "ocean" ? "Cyan" : "Crimson"}</span>
+                    </button>
                     <button
                         type="button"
                         onClick={handleResumeDownload}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer"
+                        style={{
+                            backgroundColor: "color-mix(in srgb, var(--c-surface) 45%, transparent)",
+                            borderColor: "var(--border-subtle)",
+                            color: "var(--c-tint)"
+                        }}
                     >
-                        <FileDown className="w-3.5 h-3.5 text-emerald-400" />
+                        <FileDown className="w-3.5 h-3.5" style={{ color: "var(--c-primary)" }} />
                         Resume
                     </button>
                     <a
                         href="#contact"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all shadow-lg shadow-emerald-500/20"
+                        className="theme-btn-solid inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs"
                     >
                         <Send className="w-3.5 h-3.5" />
                         Hire Me
@@ -100,44 +145,76 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Menu Toggle */}
-                <button
-                    type="button"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle Menu"
-                    className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white cursor-pointer"
-                >
-                    {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
+                <div className="md:hidden flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={onToggleTheme}
+                        aria-label="Switch Theme"
+                        className="p-2 rounded-xl border cursor-pointer"
+                        style={{
+                            backgroundColor: "color-mix(in srgb, var(--c-surface) 50%, transparent)",
+                            borderColor: "var(--border-subtle)",
+                            color: "var(--c-bright)"
+                        }}
+                    >
+                        <Palette className="w-4 h-4" />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label="Toggle Menu"
+                        className="p-2 rounded-xl border cursor-pointer"
+                        style={{
+                            backgroundColor: "color-mix(in srgb, var(--c-surface) 50%, transparent)",
+                            borderColor: "var(--border-subtle)",
+                            color: "var(--c-tint)"
+                        }}
+                    >
+                        {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Dropdown Menu */}
             {isOpen && (
-                <div className="md:hidden bg-[#090D16] border-t border-white/10 px-5 py-4 space-y-2 shadow-2xl">
+                <div
+                    className="md:hidden border-t px-5 py-4 space-y-2 shadow-2xl"
+                    style={{
+                        backgroundColor: "var(--c-deep)",
+                        borderColor: "var(--border-subtle)"
+                    }}
+                >
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
                             onClick={() => setIsOpen(false)}
-                            className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-emerald-400 transition-colors"
+                            className="block px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                            style={{ color: "var(--c-tint)" }}
                         >
                             {link.name}
                         </a>
                     ))}
-                    <div className="pt-3 border-t border-white/10 grid grid-cols-2 gap-2.5">
+                    <div className="pt-3 border-t grid grid-cols-2 gap-2.5" style={{ borderColor: "var(--border-subtle)" }}>
                         <button
                             type="button"
                             onClick={() => {
                                 setIsOpen(false);
                                 handleResumeDownload();
                             }}
-                            className="py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                            style={{
+                                backgroundColor: "color-mix(in srgb, var(--c-surface) 50%, transparent)",
+                                borderColor: "var(--border-subtle)",
+                                color: "var(--c-tint)"
+                            }}
                         >
-                            <FileDown className="w-3.5 h-3.5 text-emerald-400" /> Resume
+                            <FileDown className="w-3.5 h-3.5" style={{ color: "var(--c-primary)" }} /> Resume
                         </button>
                         <a
                             href="#contact"
                             onClick={() => setIsOpen(false)}
-                            className="py-2.5 px-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5"
+                            className="theme-btn-solid py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5"
                         >
                             <Send className="w-3.5 h-3.5" /> Hire Me
                         </a>

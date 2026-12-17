@@ -1,4 +1,3 @@
-import React from "react";
 import { X, FileDown, ExternalLink } from "lucide-react";
 import { DEVELOPER_INFO } from "../data/portfolioData";
 import { handleResumeDownload } from "../utils/downloadResume";
@@ -12,17 +11,27 @@ export default function ResumeModal({ isOpen, onClose }) {
             onClick={onClose}
         >
             <div
-                className="w-full max-w-4xl h-[88vh] rounded-2xl bg-[#0D1320] border border-white/15 shadow-2xl flex flex-col overflow-hidden"
+                className="w-full max-w-4xl h-[88vh] rounded-2xl border shadow-2xl flex flex-col overflow-hidden"
+                style={{
+                    backgroundColor: "var(--c-deep)",
+                    borderColor: "var(--border-strong)"
+                }}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header Bar */}
-                <div className="px-6 py-4 bg-slate-950 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div
+                    className="px-6 py-4 border-b flex flex-wrap items-center justify-between gap-3"
+                    style={{
+                        backgroundColor: "var(--bg-card-deep)",
+                        borderColor: "var(--border-subtle)"
+                    }}
+                >
                     <div>
-                        <h3 className="text-lg font-bold text-white">
-                            Mo Imran — Curriculum Vitae (PDF)
+                        <h3 className="text-lg font-bold" style={{ color: "var(--c-tint)" }}>
+                            {DEVELOPER_INFO.name} — Curriculum Vitae (PDF)
                         </h3>
-                        <p className="text-xs font-mono text-slate-400">
-                            Full Stack PHP &amp; Laravel Web Developer
+                        <p className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
+                            {DEVELOPER_INFO.role}
                         </p>
                     </div>
 
@@ -31,20 +40,30 @@ export default function ResumeModal({ isOpen, onClose }) {
                             href={DEVELOPER_INFO.resumeUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors"
+                            style={{
+                                backgroundColor: "var(--bg-card)",
+                                borderColor: "var(--border-subtle)",
+                                color: "var(--c-tint)"
+                            }}
                         >
                             <ExternalLink className="w-3.5 h-3.5" /> New Tab
                         </a>
                         <button
                             type="button"
                             onClick={handleResumeDownload}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
+                            className="theme-btn-solid inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs cursor-pointer"
                         >
                             <FileDown className="w-3.5 h-3.5" /> Download PDF
                         </button>
                         <button
                             onClick={onClose}
-                            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer"
+                            className="p-2 rounded-xl border cursor-pointer"
+                            style={{
+                                backgroundColor: "var(--bg-card)",
+                                borderColor: "var(--border-subtle)",
+                                color: "var(--c-tint)"
+                            }}
                             aria-label="Close Preview"
                         >
                             <X className="w-5 h-5" />
@@ -53,10 +72,10 @@ export default function ResumeModal({ isOpen, onClose }) {
                 </div>
 
                 {/* Embedded PDF Viewer */}
-                <div className="flex-1 bg-slate-900">
+                <div className="flex-1" style={{ backgroundColor: "var(--c-surface)" }}>
                     <iframe
                         src={DEVELOPER_INFO.resumeUrl}
-                        title="Mo Imran Resume Preview"
+                        title="Arvind Kumar Resume Preview"
                         className="w-full h-full border-0"
                     />
                 </div>

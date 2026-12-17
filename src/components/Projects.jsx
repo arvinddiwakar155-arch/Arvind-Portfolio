@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ExternalLink, FolderGit2, Eye, Database, Globe } from "lucide-react";
 import { PROJECTS_DATA } from "../data/portfolioData";
 
@@ -30,14 +30,14 @@ export default function Projects({ onSelectProject }) {
             : PROJECTS_DATA.filter((p) => p.category === selectedCategory);
 
     return (
-        <section id="projects" className="py-24 relative border-t border-white/5">
+        <section id="projects" className="py-24 relative border-t" style={{ borderColor: "var(--border-subtle)" }}>
             <div className="max-w-6xl mx-auto px-5">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                     <div>
-                        <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
+                        <span className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--c-primary)" }}>
                             03 // Featured Work
                         </span>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
+                        <h2 className="text-3xl sm:text-4xl font-bold mt-2" style={{ color: "var(--c-tint)" }}>
                             Full-Stack &amp; Web Applications
                         </h2>
                     </div>
@@ -47,10 +47,18 @@ export default function Projects({ onSelectProject }) {
                             <button
                                 key={cat}
                                 onClick={() => setSelectedCategory(cat)}
-                                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${selectedCategory === cat
-                                        ? "bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25"
-                                        : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10"
-                                    }`}
+                                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                                    selectedCategory === cat ? "theme-btn-solid" : ""
+                                }`}
+                                style={
+                                    selectedCategory === cat
+                                        ? { borderColor: "transparent" }
+                                        : {
+                                              backgroundColor: "color-mix(in srgb, var(--c-surface) 45%, transparent)",
+                                              borderColor: "var(--border-subtle)",
+                                              color: "var(--c-tint)"
+                                          }
+                                }
                             >
                                 {cat}
                             </button>
@@ -65,16 +73,35 @@ export default function Projects({ onSelectProject }) {
                             className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
                         >
                             {/* Browser Frame Top Preview */}
-                            <div className={`bg-linear-to-br ${project.gradient} border-b border-white/10`}>
+                            <div
+                                className="border-b"
+                                style={{
+                                    background:
+                                        "linear-gradient(135deg, color-mix(in srgb, var(--c-mid) 30%, transparent), color-mix(in srgb, var(--c-primary) 16%, transparent))",
+                                    borderColor: "var(--border-subtle)"
+                                }}
+                            >
                                 {/* Mini Browser Bar */}
-                                <div className="px-4 py-2.5 bg-slate-950/75 border-b border-white/10 flex items-center justify-between gap-2">
+                                <div
+                                    className="px-4 py-2.5 border-b flex items-center justify-between gap-2"
+                                    style={{
+                                        backgroundColor: "var(--bg-card-deep)",
+                                        borderColor: "var(--border-subtle)"
+                                    }}
+                                >
                                     <div className="flex items-center gap-1.5 shrink-0">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "var(--c-mid)" }} />
+                                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "var(--c-primary)" }} />
+                                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "var(--c-bright)" }} />
                                     </div>
-                                    <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/5 text-[10px] font-mono text-slate-400 truncate">
-                                        <Globe className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
+                                    <div
+                                        className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-mono truncate"
+                                        style={{
+                                            backgroundColor: "color-mix(in srgb, var(--c-surface) 50%, transparent)",
+                                            color: "var(--text-soft)"
+                                        }}
+                                    >
+                                        <Globe className="w-2.5 h-2.5 shrink-0" style={{ color: "var(--c-primary)" }} />
                                         <span className="truncate">{project.previewDomain}</span>
                                     </div>
                                     <div className="flex items-center gap-1.5 shrink-0">
@@ -82,7 +109,8 @@ export default function Projects({ onSelectProject }) {
                                             href={project.githubUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="p-1.5 rounded-md hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                                            className="p-1.5 rounded-md transition-colors"
+                                            style={{ color: "var(--text-soft)" }}
                                             title="GitHub Repository"
                                         >
                                             <GitHubIcon className="w-3.5 h-3.5" />
@@ -91,7 +119,8 @@ export default function Projects({ onSelectProject }) {
                                             href={project.liveUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="p-1.5 rounded-md hover:bg-emerald-500 text-slate-300 hover:text-slate-950 transition-colors"
+                                            className="p-1.5 rounded-md transition-colors"
+                                            style={{ color: "var(--c-bright)" }}
                                             title="Open Live Site"
                                         >
                                             <ExternalLink className="w-3.5 h-3.5" />
@@ -111,28 +140,37 @@ export default function Projects({ onSelectProject }) {
                                 ) : (
                                     <div className="p-6">
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full bg-slate-950/70 text-white border border-white/10">
-                                                <FolderGit2 className={`w-3.5 h-3.5 ${project.accent}`} />
+                                            <span
+                                                className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full border"
+                                                style={{
+                                                    backgroundColor: "var(--bg-card-deep)",
+                                                    borderColor: "var(--border-subtle)",
+                                                    color: "var(--c-tint)"
+                                                }}
+                                            >
+                                                <FolderGit2 className="w-3.5 h-3.5" style={{ color: "var(--c-primary)" }} />
                                                 {project.category}
                                             </span>
                                             {project.dbArchitecture && (
-                                                <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                                <span className="theme-pill inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-1 rounded-full">
                                                     <Database className="w-3 h-3" /> MySQL + MVC
                                                 </span>
                                             )}
                                         </div>
 
-                                        <h3 className="text-xl font-bold text-white mt-4 group-hover:text-emerald-300 transition-colors">
+                                        <h3 className="text-xl font-bold mt-4 transition-colors" style={{ color: "var(--c-tint)" }}>
                                             {project.title}
                                         </h3>
-                                        <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">{project.tagline}</p>
+                                        <p className="text-xs mt-1.5 leading-relaxed" style={{ color: "var(--text-soft)" }}>
+                                            {project.tagline}
+                                        </p>
                                     </div>
                                 )}
                             </div>
 
                             {/* Body */}
                             <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-                                <p className="text-sm text-slate-400 leading-relaxed">
+                                <p className="text-sm leading-relaxed" style={{ color: "var(--text-soft)" }}>
                                     {project.description}
                                 </p>
 
@@ -142,7 +180,12 @@ export default function Projects({ onSelectProject }) {
                                         {project.tech.map((t) => (
                                             <span
                                                 key={t}
-                                                className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-white/10"
+                                                className="text-[11px] font-mono px-2.5 py-1 rounded-md border"
+                                                style={{
+                                                    backgroundColor: "var(--bg-card-deep)",
+                                                    borderColor: "var(--border-subtle)",
+                                                    color: "var(--c-bright)"
+                                                }}
                                             >
                                                 {t}
                                             </span>
@@ -153,7 +196,12 @@ export default function Projects({ onSelectProject }) {
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() => onSelectProject(project)}
-                                            className="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-xs border border-white/10 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                                            className="flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs border transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                                            style={{
+                                                backgroundColor: "color-mix(in srgb, var(--c-surface) 50%, transparent)",
+                                                borderColor: "var(--border-subtle)",
+                                                color: "var(--c-tint)"
+                                            }}
                                         >
                                             <Eye className="w-3.5 h-3.5" /> Architecture
                                         </button>
@@ -161,7 +209,7 @@ export default function Projects({ onSelectProject }) {
                                             href={project.liveUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-semibold text-xs border border-emerald-500/30 hover:border-emerald-500 transition-all flex items-center justify-center gap-1.5"
+                                            className="theme-btn-solid flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5"
                                         >
                                             Live Demo <ExternalLink className="w-3.5 h-3.5" />
                                         </a>

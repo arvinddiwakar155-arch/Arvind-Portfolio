@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { ArrowRight, Code2, Database, Server, Sparkles, FileDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ArrowRight, Code2, Database, Server, Sparkles, FileDown, Eye } from "lucide-react";
 import { DEVELOPER_INFO } from "../data/portfolioData";
 import { handleResumeDownload } from "../utils/downloadResume";
 
-export default function Hero() {
+export default function Hero({ onPreviewResume }) {
     const [roleIndex, setRoleIndex] = useState(0);
     const [displayText, setDisplayText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
@@ -31,32 +31,49 @@ export default function Hero() {
     return (
         <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-grid-pattern">
             {/* Ambient Glowing Blobs */}
-            <div className="absolute top-20 -left-24 w-80 h-80 bg-emerald-500/20 rounded-full blur-[120px] animate-blob pointer-events-none" />
-            <div className="absolute bottom-10 -right-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-[130px] animate-blob animation-delay-2000 pointer-events-none" />
+            <div
+                className="absolute top-20 -left-24 w-80 h-80 rounded-full blur-[120px] animate-blob pointer-events-none"
+                style={{ backgroundColor: "var(--glow-1)" }}
+            />
+            <div
+                className="absolute bottom-10 -right-24 w-96 h-96 rounded-full blur-[130px] animate-blob animation-delay-2000 pointer-events-none"
+                style={{ backgroundColor: "var(--glow-2)" }}
+            />
 
             <div className="max-w-6xl mx-auto px-5 w-full grid lg:grid-cols-12 gap-12 items-center relative z-10">
                 {/* Left Column */}
                 <div className="lg:col-span-7 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono">
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Diploma in IT • Full Stack Web Developer</span>
+                    <div className="theme-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono">
+                        <Sparkles className="w-3.5 h-3.5" style={{ color: "var(--c-primary)" }} />
+                        <span>{DEVELOPER_INFO.role}</span>
                     </div>
 
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                    <h1
+                        className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]"
+                        style={{ color: "var(--c-tint)" }}
+                    >
                         Hi, I&apos;m{" "}
-                        <span className="bg-linear-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+                        <span
+                            className="bg-clip-text text-transparent"
+                            style={{
+                                backgroundImage: "linear-gradient(90deg, var(--c-primary), var(--c-bright), var(--c-tint))"
+                            }}
+                        >
                             {DEVELOPER_INFO.name}
                         </span>
                     </h1>
 
                     <div className="h-9 flex items-center">
-                        <span className="text-xl sm:text-2xl font-mono font-semibold text-slate-200">
+                        <span className="text-xl sm:text-2xl font-mono font-semibold" style={{ color: "var(--c-tint)" }}>
                             &gt; {displayText}
-                            <span className="inline-block w-2.5 h-6 ml-1 bg-emerald-400 animate-pulse align-middle" />
+                            <span
+                                className="inline-block w-2.5 h-6 ml-1 animate-pulse align-middle"
+                                style={{ backgroundColor: "var(--c-primary)" }}
+                            />
                         </span>
                     </div>
 
-                    <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    <p className="text-base sm:text-lg leading-relaxed max-w-2xl" style={{ color: "var(--text-soft)" }}>
                         {DEVELOPER_INFO.bio}
                     </p>
 
@@ -64,7 +81,7 @@ export default function Hero() {
                     <div className="flex flex-wrap items-center gap-3.5 pt-2">
                         <a
                             href="#projects"
-                            className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/25 hover:scale-[1.02]"
+                            className="theme-btn-solid group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm hover:scale-[1.02]"
                         >
                             View Projects
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -72,69 +89,117 @@ export default function Hero() {
                         <button
                             type="button"
                             onClick={handleResumeDownload}
-                            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-emerald-500/15 border border-white/15 hover:border-emerald-500/40 text-white font-semibold text-sm transition-all cursor-pointer"
+                            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border font-semibold text-sm transition-all cursor-pointer"
+                            style={{
+                                backgroundColor: "color-mix(in srgb, var(--c-surface) 55%, transparent)",
+                                borderColor: "var(--border-subtle)",
+                                color: "var(--c-tint)"
+                            }}
                         >
-                            <FileDown className="w-4 h-4 text-emerald-400" /> Download CV (PDF)
+                            <FileDown className="w-4 h-4" style={{ color: "var(--c-primary)" }} /> Download CV (PDF)
                         </button>
+                        {onPreviewResume && (
+                            <button
+                                type="button"
+                                onClick={onPreviewResume}
+                                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border font-semibold text-sm transition-all cursor-pointer"
+                                style={{
+                                    backgroundColor: "transparent",
+                                    borderColor: "var(--border-subtle)",
+                                    color: "var(--c-bright)"
+                                }}
+                            >
+                                <Eye className="w-4 h-4" /> Preview CV
+                            </button>
+                        )}
                     </div>
 
                     {/* Quick Stack Pills */}
-                    <div className="pt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
-                        <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-white/5">
-                            <Server className="w-3.5 h-3.5 text-emerald-400" /> PHP &amp; Laravel MVC
+                    <div className="pt-4 flex flex-wrap items-center gap-3 text-xs font-mono" style={{ color: "var(--text-soft)" }}>
+                        <span
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border"
+                            style={{
+                                backgroundColor: "var(--bg-card-deep)",
+                                borderColor: "var(--border-subtle)"
+                            }}
+                        >
+                            <Server className="w-3.5 h-3.5" style={{ color: "var(--c-primary)" }} /> PHP &amp; Laravel MVC
                         </span>
-                        <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-white/5">
-                            <Database className="w-3.5 h-3.5 text-cyan-400" /> MySQL Database
+                        <span
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border"
+                            style={{
+                                backgroundColor: "var(--bg-card-deep)",
+                                borderColor: "var(--border-subtle)"
+                            }}
+                        >
+                            <Database className="w-3.5 h-3.5" style={{ color: "var(--c-bright)" }} /> MySQL &amp; CRUD
                         </span>
-                        <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-white/5">
-                            <Code2 className="w-3.5 h-3.5 text-indigo-400" /> HTML5 • CSS3 • JS • Bootstrap
+                        <span
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border"
+                            style={{
+                                backgroundColor: "var(--bg-card-deep)",
+                                borderColor: "var(--border-subtle)"
+                            }}
+                        >
+                            <Code2 className="w-3.5 h-3.5" style={{ color: "var(--c-mid)" }} /> HTML5 • CSS3 • JavaScript
                         </span>
                     </div>
                 </div>
 
-                {/* Right Column: Interactive Laravel Code Window */}
+                {/* Right Column: Profile Summary Window */}
                 <div className="lg:col-span-5">
                     <div className="glass-card rounded-2xl overflow-hidden shadow-2xl">
-                        <div className="px-4 py-3 bg-slate-950/90 border-b border-white/10 flex items-center justify-between">
+                        <div
+                            className="px-4 py-3 border-b flex items-center justify-between"
+                            style={{
+                                backgroundColor: "var(--bg-card-deep)",
+                                borderColor: "var(--border-subtle)"
+                            }}
+                        >
                             <div className="flex items-center gap-2">
-                                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: "var(--c-mid)" }} />
+                                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: "var(--c-primary)" }} />
+                                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: "var(--c-bright)" }} />
                             </div>
-                            <span className="text-xs font-mono text-slate-400">
-                                DeveloperProfile.php
+                            <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
+                                ArvindProfile.php
                             </span>
                         </div>
 
-                        <div className="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto bg-[#090D16]/90">
-                            <pre className="text-slate-300">
+                        <div
+                            className="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto"
+                            style={{ backgroundColor: "color-mix(in srgb, var(--c-deep) 92%, black)" }}
+                        >
+                            <pre style={{ color: "var(--text-soft)" }}>
                                 <code>
-                                    <span className="text-rose-400">&lt;?php</span>
+                                    <span style={{ color: "var(--c-primary)" }}>&lt;?php</span>
                                     {"\n\n"}
-                                    <span className="text-purple-400">return</span> [
+                                    <span style={{ color: "var(--c-bright)" }}>return</span> [
                                     {"\n    "}
-                                    <span className="text-emerald-300">&apos;name&apos;</span> =&gt;{" "}
-                                    <span className="text-amber-200">&apos;Mo Imran&apos;</span>,
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;name&apos;</span> =&gt;{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;Arvind Kumar&apos;</span>,
                                     {"\n    "}
-                                    <span className="text-emerald-300">&apos;qualification&apos;</span> =&gt;{" "}
-                                    <span className="text-amber-200">&apos;Diploma in IT (2026)&apos;</span>,
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;role&apos;</span> =&gt;{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;Web Developer | PHP | Laravel&apos;</span>,
                                     {"\n    "}
-                                    <span className="text-emerald-300">&apos;experience&apos;</span> =&gt;{" "}
-                                    <span className="text-amber-200">&apos;DigiCoders (6 Months)&apos;</span>,
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;education&apos;</span> =&gt;{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;Diploma in IT (2026)&apos;</span>,
                                     {"\n    "}
-                                    <span className="text-emerald-300">&apos;backend&apos;</span> =&gt; [
-                                    <span className="text-amber-200">&apos;PHP&apos;</span>,{" "}
-                                    <span className="text-amber-200">&apos;Laravel&apos;</span>,{" "}
-                                    <span className="text-amber-200">&apos;MySQL&apos;</span>],
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;apprentice&apos;</span> =&gt;{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;Digicoder Pvt. Ltd. (6 Mos)&apos;</span>,
                                     {"\n    "}
-                                    <span className="text-emerald-300">&apos;frontend&apos;</span> =&gt; [
-                                    <span className="text-amber-200">&apos;HTML5&apos;</span>,{" "}
-                                    <span className="text-amber-200">&apos;CSS3&apos;</span>,{" "}
-                                    <span className="text-amber-200">&apos;JS&apos;</span>,{" "}
-                                    <span className="text-amber-200">&apos;Bootstrap&apos;</span>],
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;backend&apos;</span> =&gt; [
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;PHP&apos;</span>,{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;Laravel&apos;</span>,{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;MySQL&apos;</span>],
                                     {"\n    "}
-                                    <span className="text-emerald-300">&apos;location&apos;</span> =&gt;{" "}
-                                    <span className="text-amber-200">&apos;Prayagraj, UP&apos;</span>,
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;frontend&apos;</span> =&gt; [
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;HTML5&apos;</span>,{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;CSS3&apos;</span>,{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;JS&apos;</span>],
+                                    {"\n    "}
+                                    <span style={{ color: "var(--c-bright)" }}>&apos;location&apos;</span> =&gt;{" "}
+                                    <span style={{ color: "var(--c-tint)" }}>&apos;Lucknow / Lakhimpur Kheri, UP&apos;</span>,
                                     {"\n];"}
                                 </code>
                             </pre>
